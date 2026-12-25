@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DeviceHub.Views.UserFormPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="User Form">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="{Binding PageTitle}" FontSize="26" FontAttributes="Bold" />
+            <Label Text="Name" />
+            <Entry Placeholder="Enter full name" Text="{Binding Name}" />
+            <Label Text="Username" />
+            <Entry Placeholder="Enter username" Text="{Binding Username}" />
+            <Label Text="Email" />
+            <Entry Placeholder="Enter email" Keyboard="Email" Text="{Binding Email}" />
+            <Label Text="Phone" />
+            <Entry Placeholder="Enter phone" Keyboard="Telephone" Text="{Binding Phone}" />
+            <Label Text="Website" />
+            <Entry Placeholder="Enter website" Text="{Binding Website}" />
+            <Label Text="City" />
+            <Entry Placeholder="Enter city" Text="{Binding City}" />
+            <Label Text="Company" />
+            <Entry Placeholder="Enter company name" Text="{Binding CompanyName}" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Button Text="Save User" Clicked="OnSaveClicked" />
+            <Button Text="Cancel" BackgroundColor="Gray" Clicked="OnCancelClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

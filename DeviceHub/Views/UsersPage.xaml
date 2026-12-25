@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DeviceHub.Views.UsersPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="User Management">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="15" RowSpacing="10">
+        <VerticalStackLayout Grid.Row="0" Spacing="3">
+            <Label Text="DeviceHub Users" FontSize="25" FontAttributes="Bold" />
+            <Label Text="Search, filter and manage API users" FontSize="13" TextColor="Gray" />
+        </VerticalStackLayout>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="9">
+                <SearchBar
+                    Placeholder="Search name, email, phone..."
+                    Text="{Binding SearchText}"
+                    CancelButtonColor="Gray" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <VerticalStackLayout Spacing="3">
+                        <Label Text="City" FontAttributes="Bold" FontSize="12" />
+                        <Picker
+                            Title="Select city"
+                            ItemsSource="{Binding AvailableCities}"
+                            SelectedItem="{Binding SelectedCity}"
+                            FontSize="13" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="3">
+                        <Label Text="Company" FontAttributes="Bold" FontSize="12" />
+                        <Picker
+                            Title="Select company"
+                            ItemsSource="{Binding AvailableCompanies}"
+                            SelectedItem="{Binding SelectedCompany}"
+                            FontSize="13" />
+                    </VerticalStackLayout>
+                </Grid>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <VerticalStackLayout Spacing="3">
+                        <Label Text="Sort By" FontAttributes="Bold" FontSize="12" />
+                        <Picker SelectedItem="{Binding SelectedSortOption}" FontSize="13">
+                            <Picker.Items>
+                                <x:String>Name</x:String>
+                                <x:String>Email</x:String>
+                                <x:String>Company</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="3">
+                        <Label Text="Sort Direction" FontAttributes="Bold" FontSize="12" />
+                        <Picker SelectedItem="{Binding SelectedSortDirection}" FontSize="13">
+                            <Picker.Items>
+                                <x:String>Ascending</x:String>
+                                <x:String>Descending</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </VerticalStackLayout>
+                </Grid>
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="7">
+                    <Button Text="Clear" FontSize="12" Command="{Binding ClearFiltersCommand}" />
+                    <Button Grid.Column="1" Text="Refresh" FontSize="12" Clicked="OnRefreshClicked" />
+                    <Button Grid.Column="2" Text="+ Add" FontSize="12" Clicked="OnAddUserClicked" />
+                </Grid>
+                <Label
+                    Text="{Binding FilteredCount, StringFormat='Showing {0} users'}"
+                    FontAttributes="Bold"
+                    FontSize="13" />
+                <Label Text="{Binding StatusMessage}" FontSize="12" TextColor="Gray" />
+            </VerticalStackLayout>
+        </ScrollView>
+        <CollectionView Grid.Row="2" ItemsSource="{Binding FilteredUsers}" SelectionMode="None">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="8">
+                    <Label Text="No matching users found." FontSize="18" FontAttributes="Bold"
+                           HorizontalTextAlignment="Center" />
+                    <Label Text="Try changing your search or filters." FontSize="13" TextColor="Gray"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Stroke="#D1D5DB" StrokeThickness="1" Padding="12" Margin="0,0,0,10">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{Binding Name}" FontSize="18" FontAttributes="Bold" />
+                            <Label Text="{Binding Username, StringFormat='Username: {0}'}" />
+                            <Label Text="{Binding Email, StringFormat='Email: {0}'}" />
+                            <Label Text="{Binding Phone, StringFormat='Phone: {0}'}" />
+                            <Label Text="{Binding Address.City, StringFormat='City: {0}'}" />
+                            <Label Text="{Binding Company.Name, StringFormat='Company: {0}'}" />
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <Button Text="Edit" Clicked="OnEditClicked" CommandParameter="{Binding .}" />
+                                <Button Grid.Column="1" Text="Delete" BackgroundColor="#DC2626" TextColor="White"
+                                        Clicked="OnDeleteClicked" CommandParameter="{Binding .}" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <ActivityIndicator Grid.Row="2" VerticalOptions="Start" IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}" InputTransparent="True" />
+    </Grid>
+</ContentPage>
